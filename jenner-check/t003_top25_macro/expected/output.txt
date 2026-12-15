@@ -1,0 +1,234 @@
+                                                   The Jenner System              05:44 Tuesday, December 15, 2026     1
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200101      4011     -0.002
+                                       2       3      200101      3011     -0.004
+                                       3       2      200101      2011     -0.006
+                                       4       1      200101      1011     -0.008
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026     2
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200201      4012     -0.002
+                                       2       3      200201      3012     -0.004
+                                       3       2      200201      2012     -0.006
+                                       4       1      200201      1012     -0.008
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026     3
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200101      4011     -0.002
+                                       2       3      200101      3011     -0.004
+                                       3       2      200101      2011     -0.006
+                                       4       1      200101      1011     -0.008
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026     4
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200102      4021      0.006
+                                       2       3      200102      3021      0.002
+                                       3       2      200102      2021     -0.002
+                                       4       1      200102      1021     -0.006
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026     5
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200103      4031      0.014
+                                       2       3      200103      3031      0.008
+                                       3       2      200103      2031      0.002
+                                       4       1      200103      1031     -0.004
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026     6
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200104      4041      0.022
+                                       2       3      200104      3041      0.014
+                                       3       2      200104      2041      0.006
+                                       4       1      200104      1041     -0.002
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026     7
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200105      4051      0.03
+                                       2       3      200105      3051      0.02
+                                       3       2      200105      2051      0.01
+                                       4       1      200105      1051      0.00
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026     8
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200106      4061      0.038
+                                       2       3      200106      3061      0.026
+                                       3       2      200106      2061      0.014
+                                       4       1      200106      1061      0.002
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026     9
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200107      4071      0.046
+                                       2       3      200107      3071      0.032
+                                       3       2      200107      2071      0.018
+                                       4       1      200107      1071      0.004
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026    10
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200108      4081      0.054
+                                       2       3      200108      3081      0.038
+                                       3       2      200108      2081      0.022
+                                       4       1      200108      1081      0.006
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026    11
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200109      4091      0.062
+                                       2       3      200109      3091      0.044
+                                       3       2      200109      2091      0.026
+                                       4       1      200109      1091      0.008
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026    12
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200110      4101      0.07
+                                       2       3      200110      3101      0.05
+                                       3       2      200110      2101      0.03
+                                       4       1      200110      1101      0.01
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026    13
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200111      4111      0.078
+                                       2       3      200111      3111      0.056
+                                       3       2      200111      2111      0.034
+                                       4       1      200111      1111      0.012
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026    14
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200112      4121      0.086
+                                       2       3      200112      3121      0.062
+                                       3       2      200112      2121      0.038
+                                       4       1      200112      1121      0.014
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026    15
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200201      4012     -0.002
+                                       2       3      200201      3012     -0.004
+                                       3       2      200201      2012     -0.006
+                                       4       1      200201      1012     -0.008
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026    16
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200202      4022      0.006
+                                       2       3      200202      3022      0.002
+                                       3       2      200202      2022     -0.002
+                                       4       1      200202      1022     -0.006
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026    17
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200203      4032      0.014
+                                       2       3      200203      3032      0.008
+                                       3       2      200203      2032      0.002
+                                       4       1      200203      1032     -0.004
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026    18
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200204      4042      0.022
+                                       2       3      200204      3042      0.014
+                                       3       2      200204      2042      0.006
+                                       4       1      200204      1042     -0.002
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026    19
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200205      4052      0.03
+                                       2       3      200205      3052      0.02
+                                       3       2      200205      2052      0.01
+                                       4       1      200205      1052      0.00
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026    20
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200206      4062      0.038
+                                       2       3      200206      3062      0.026
+                                       3       2      200206      2062      0.014
+                                       4       1      200206      1062      0.002
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026    21
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200207      4072      0.046
+                                       2       3      200207      3072      0.032
+                                       3       2      200207      2072      0.018
+                                       4       1      200207      1072      0.004
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026    22
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200208      4082      0.054
+                                       2       3      200208      3082      0.038
+                                       3       2      200208      2082      0.022
+                                       4       1      200208      1082      0.006
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026    23
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200209      4092      0.062
+                                       2       3      200209      3092      0.044
+                                       3       2      200209      2092      0.026
+                                       4       1      200209      1092      0.008
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026    24
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200210      4102      0.07
+                                       2       3      200210      3102      0.05
+                                       3       2      200210      2102      0.03
+                                       4       1      200210      1102      0.01
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026    25
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200211      4112      0.078
+                                       2       3      200211      3112      0.056
+                                       3       2      200211      2112      0.034
+                                       4       1      200211      1112      0.012
+
+                                                     top25,&ymonth                05:44 Tuesday, December 15, 2026    26
+
+                                      Obs    stkcd    ymonth    Msmvttl    Mretwd
+
+                                       1       4      200212      4122      0.086
+                                       2       3      200212      3122      0.062
+                                       3       2      200212      2122      0.038
+                                       4       1      200212      1122      0.014
+

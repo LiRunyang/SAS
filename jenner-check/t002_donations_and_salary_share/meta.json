@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_donations_and_salary_share",
+  "source_file": "第三次作业.sas",
+  "source_blob_sha": "9383a28327e2d1d0b721de19f615f0fc36d3c0f7",
+  "source_commit": "10e636ed09b292e71a45db2b8589e1ccee05518f",
+  "notes": "Donation totals via PROC SQL and female salary shares via PROC MEANS; generated rows stand in for home.employee_donations and home.employee_information; libname rewritten to the working directory."
+}
