@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-15T05:44:41.774135Z",
+  "_captured_run_id": "r_a4a7c7eab81d4252b16d2facc31ed300",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set HOME.EMPLOYEE_DONATIONS has 5 observations and 6 variables.",
+    "NOTE: The data set WORK.G1 has 4 observations and 3 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

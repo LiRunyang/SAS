@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_lag_macro",
+  "source_file": "code.sas",
+  "source_blob_sha": "d8d880657045e291e5d27c4ad7004c6dd0aaba37",
+  "source_commit": "10e636ed09b292e71a45db2b8589e1ccee05518f",
+  "notes": "Trailing 5-year average of lagged monthly returns per stock (fun macro, year=5); one stock x 70 months of generated returns stands in for tmp.trd_mnth; libname rewritten to the working directory."
+}

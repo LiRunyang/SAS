@@ -1,0 +1,126 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample rows standing in for home.employee_donations */
+5          libname home ".";
+NOTE: Libref HOME was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_a4a7c7eab81d4252b16d2facc31ed300
+6          data home.employee_donations;
+7          	input Employee_ID Recipients $ Qtr1 Qtr2 Qtr3 Qtr4;
+8          	datalines;
+14         ;
+15         run;
+
+NOTE: The data set HOME.EMPLOYEE_DONATIONS has 5 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16         data home.employee_information;
+17         	input Employee_ID Employee_Gender $ Salary;
+18         	datalines;
+25         ;
+26         run;
+
+NOTE: The data set HOME.EMPLOYEE_INFORMATION has 6 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+27
+28         proc datasets kill nolist; run;
+29         libname home ".";
+30         data employee_donations;
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Libref HOME was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_a4a7c7eab81d4252b16d2facc31ed300
+31         	set home.employee_donations;
+32         run;
+
+NOTE: There were 5 observations read from the data set HOME.EMPLOYEE_DONATIONS.
+NOTE: The data set WORK.EMPLOYEE_DONATIONS has 5 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33         proc sql;
+34         select Employee_ID, Recipients,
+35         sum(Qtr1,Qtr2,Qtr3,Qtr4) as Total
+36         from employee_donations
+37         having Total ge 90;
+38         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+39
+40         proc datasets kill nolist; run;
+41         libname home ".";
+42         data employee_information;
+NOTE: Deleting WORK.EMPLOYEE_DONATIONS (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Libref HOME was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_a4a7c7eab81d4252b16d2facc31ed300
+43         	set home.employee_information;
+44         		if Employee_Gender='F';
+45         		keep Employee_ID Salary;
+46         run;
+
+NOTE: There were 6 observations read from the data set HOME.EMPLOYEE_INFORMATION.
+NOTE: The data set WORK.EMPLOYEE_INFORMATION has 4 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+47
+48         proc means data=employee_information sum noprint;
+49         	var Salary;
+50         	output out=sq sum=;
+51         run;
+NOTE: The data set WORK.SQ has 1 observations and 3 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+52
+53         data g1;
+54         	set employee_information;
+55         	by Employee_ID;
+56         	perc=(Salary/6797940)*100;
+57         run;
+
+NOTE: There were 4 observations read from the data set WORK.EMPLOYEE_INFORMATION.
+NOTE: The data set WORK.G1 has 4 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+58
+59         Proc sort data=g1; by descending perc; run;
+NOTE: There were 4 observations read from the data set WORK.G1.
+NOTE: The data set WORK.G1 has 4 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+60

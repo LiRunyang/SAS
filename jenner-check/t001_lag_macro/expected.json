@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-15T05:44:36.608549Z",
+  "_captured_run_id": "r_92479b0949464bafb63903b46921ed72",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set TMP.TRD_MNTH has 70 observations and 3 variables.",
+    "NOTE: The data set WORK.RESULT has 10 observations and 3 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

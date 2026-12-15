@@ -1,0 +1,1064 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample monthly returns standing in for tmp.trd_mnth */
+5          libname tmp ".";
+NOTE: Libref TMP was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_92479b0949464bafb63903b46921ed72
+6          data tmp.trd_mnth;
+7          	length Stkcd $8 Trdmnt $7;
+8          	Stkcd='000001';
+9          	do m=1 to 70;
+10         		Trdmnt=cats(put(2000+floor((m-1)/12),4.),'-',put(mod(m-1,12)+1,z2.));
+11         		Mretwd=round(0.01*sin(m)+0.005*mod(m,7),0.0001);
+12         		output;
+13         	end;
+14         	drop m;
+15         run;
+
+NOTE: The data set TMP.TRD_MNTH has 70 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16
+17         libname tmp ".";
+NOTE: Libref TMP was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_92479b0949464bafb63903b46921ed72
+18
+19         %macro fun(year=);
+20
+21         data _null_;
+22         	call symputx('tot',&year.*12);
+23         run;
+24
+25         proc sort data=tmp.trd_mnth out=tmp;by Stkcd Trdmnt;run;
+26
+27         %do i= 1 %to &tot.;
+28
+29         data tmp;
+30         	set tmp;
+31         	by Stkcd Trdmnt;
+32         	Stkcd=compress(Stkcd,' ');
+33         	lag_Stkcd=lag&i.(Stkcd);
+34             lag_Mretwd=lag&i.(Mretwd);
+35         	if Stkcd=lag_Stkcd then lag_&i.=lag_Mretwd;
+36         		else lag_&i.=.;
+37         	drop lag_Stkcd lag_Mretwd;
+38         run;
+39
+40         %end;
+41
+42         data tmp1;
+43            set tmp;
+44         run;
+45
+46         %do j= 1 %to &tot.;
+47         data tmp1;
+48            set tmp1;
+49            if lag_&j.=. then delete;
+50         run;
+51
+52         %end;
+53
+54         data result;
+55            set tmp1;
+56            avg=sum(of lag_:)/&tot.;
+57            keep Stkcd Trdmnt avg;
+58         run;
+59
+60         %mend;
+61         %fun(year=5);
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 70 observations read from the data set TMP.TRD_MNTH.
+NOTE: The data set WORK.TMP has 70 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 20 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 21 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 22 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 24 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 25 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 26 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 27 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 29 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 30 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 31 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 32 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 33 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 34 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 35 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 36 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 37 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 38 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 39 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 40 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 41 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 42 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 43 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 44 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 45 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 46 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 47 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 48 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 49 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 50 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 51 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 52 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 53 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 54 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 55 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 56 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 57 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 58 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 59 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 60 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 61 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 62 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 70 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP1 has 70 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 70 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 69 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 69 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 68 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 68 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 67 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 67 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 66 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 66 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 65 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 65 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 64 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 64 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 63 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 63 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 62 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 62 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 61 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 61 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 60 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 60 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 59 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 59 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 58 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 58 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 57 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 57 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 56 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 56 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 55 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 55 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 54 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 54 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 53 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 53 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 52 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 52 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 51 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 51 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 50 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 50 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 49 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 49 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 48 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 48 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 47 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 47 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 46 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 46 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 45 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 45 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 44 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 44 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 43 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 43 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 42 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 42 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 41 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 41 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 40 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 40 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 39 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 39 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 38 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 38 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 37 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 37 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 36 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 36 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 35 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 35 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 34 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 34 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 33 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 33 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 32 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 32 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 31 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 31 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 30 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 29 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 29 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 28 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 28 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 27 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 27 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 26 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 26 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 25 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 25 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 24 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 24 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 23 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 23 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 22 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 22 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 21 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 21 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 20 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 20 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 19 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 19 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 18 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 18 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 17 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 17 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 16 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 16 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 15 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 15 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 14 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 14 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 13 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 13 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 12 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 11 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 11 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 10 observations and 63 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 10 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.RESULT has 10 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+

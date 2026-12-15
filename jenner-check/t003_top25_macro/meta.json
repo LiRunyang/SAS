@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_top25_macro",
+  "source_file": "第六次课（宏）.sas",
+  "source_blob_sha": "a6a2a5fce136032ae2fcc7f2b1b56969f5a07d6d",
+  "source_commit": "10e636ed09b292e71a45db2b8589e1ccee05518f",
+  "notes": "Top-25 by market value per month, as a macro call and as a month loop; generated rows stand in for home.trd_mnth98; libname rewritten to the working directory."
+}
